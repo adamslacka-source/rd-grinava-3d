@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rodinný dom Grinava · 3D prezentácia</title>
+  <meta name="description" content="Prízemný rodinný dom v Grinave – interaktívna 3D prezentácia: exteriér, pôdorys, prechádzka miestnosťami, dva varianty okien.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header id="top">
+    <div class="brand">
+      <span class="eyebrow">Grinava · parc. 840/6</span>
+      <h1>Rodinný dom <em>Grinava</em></h1>
+    </div>
+    <nav id="modes" role="tablist" aria-label="Režim zobrazenia">
+      <button data-mode="orbit" class="on" role="tab">Exteriér</button>
+      <button data-mode="plan" role="tab">Pôdorys</button>
+      <button data-mode="walk" role="tab">Prechádzka</button>
+    </nav>
+  </header>
+
+  <aside id="panel">
+    <section>
+      <h2>Variant okien</h2>
+      <div class="seg" id="variant">
+        <button data-v="A">A · podľa výpisu</button>
+        <button data-v="B" class="on">B · veľké presklenia</button>
+      </div>
+      <p class="note" id="variant-note"></p>
+    </section>
+    <section>
+      <h2>Svetlo</h2>
+      <div class="seg" id="light">
+        <button data-l="day" class="on">Deň</button>
+        <button data-l="evening">Podvečer</button>
+      </div>
+    </section>
+    <section id="views-sec">
+      <h2>Pohľady</h2>
+      <div class="chips" id="views"></div>
+    </section>
+    <section>
+      <h2>Miestnosti</h2>
+      <ol id="rooms"></ol>
+    </section>
+    <section>
+      <h2>Materiály</h2>
+      <ul id="mats"></ul>
+    </section>
+    <p class="foot">Model: ArchiCAD 29 (PD 2018, úprava okien a materiálov 12/2026). Okolie z ÚGKK ZBGIS/LiDAR a KN. Textúry CC0 Poly Haven. Štúdia – nie je to projektová dokumentácia.</p>
+  </aside>
+  <button id="panel-toggle" aria-label="Panel">☰</button>
+
+  <div id="hint"></div>
+  <div id="room-card" hidden><span class="no"></span><span class="nm"></span><span class="ar"></span></div>
+
+  <div id="loading"><div class="box"><span class="t">Načítavam dom</span><span class="bar"><i></i></span></div></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

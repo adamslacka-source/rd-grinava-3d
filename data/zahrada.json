@@ -1,0 +1,3164 @@
+{
+ "meta": {
+  "projekt": "RD Grinava – koncept sadových a záhradných úprav (štúdia)",
+  "stav": "rev. 2 – koncept schválený používateľom 2026-12-08 s úpravami (bazén, tis, ohnisko ostáva); pracovný podklad",
+  "datum": "2026-12-08",
+  "suradnice": "model, metre: X = E + 562230, Y = N + 1267260 (EPSG:5514), +Y = sever, nepootočené",
+  "vysky": "z_base a výšky v m; Z 0 = ±0,000 = 165,42 m n. m. Bpv; terén pozemku −0,200, terasy −0,020",
+  "height": "výška prvku nad z_base (stromy: v dospelosti ODHAD; height_planting = pri výsadbe ODHAD)",
+  "vrstvy": "ground = plochy na teréne, navzájom sa neprekrývajú; object = stavby a mobiliár na ground ploche; plant = stromy (bod) a popínavé rastliny (línia)",
+  "terasy": "obálka variantov A a B (T1, T5 šírka 3,0 m podľa geom.py B_TERRACE_X; hĺbka 0,918 m bez zmeny)",
+  "zdroje": [
+   "02_gis/jk_grinava.gpkg riesene_parcely 840/6",
+   "03_model/dom_2d/pudorys.json",
+   "03_model/scripts/transform.py, geom.py",
+   "03_model/okolie/ok_plan.json (parkovisko, múr, ploty)",
+   "Podklady/situacia 1 2.pdf (A-1, vsaky, spevnené plochy)"
+  ],
+  "generator": "06_web/tools/zahrada_build.py",
+  "kontrola": [
+   "INFO bazén: odstup vodnej plochy od hranice 4.72 m (limit 1,5 ODHAD), od domu 2.00 m (limit 2,0 ODHAD); od ohniska 5.79 m",
+   "OK: všetky plochy v pozemku 840/6 (mimo oporného múru), bez prekrytia s domom, piliermi, terasami T0–T7 (obálka A/B) a parkoviskom PD; ground plochy sa navzájom neprekrývajú; kmene stromov v záhrade, dospelé koruny mimo previsu strechy a mimo bazéna",
+   "INFO bilancia: záhrada 444.28 + dom/terasy/parkovisko 385.34 + zvyšky<2m2 0.00 = 829.62 vs. využiteľný pozemok 829.62 m2"
+  ]
+ },
+ "context": {
+  "parcel": {
+   "kind": "polygon",
+   "coords": [
+    [
+     0.65,
+     15.25
+    ],
+    [
+     3.2,
+     13.16
+    ],
+    [
+     17.11,
+     1.76
+    ],
+    [
+     1.98,
+     -20.08
+    ],
+    [
+     -3.44,
+     -27.44
+    ],
+    [
+     -23.73,
+     -14.42
+    ],
+    [
+     -23.14,
+     -13.74
+    ]
+   ]
+  },
+  "vsaky_PD_ODHAD": {
+   "VSAK 1": [
+    -0.75,
+    10.64
+   ],
+   "VSAK 2": [
+    9.522,
+    -0.504
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": "Z-SP-01",
+   "type": "paving",
+   "layer": "ground",
+   "name": "Dvorová terasa (pokračovanie terás T3–T6)",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -7.265,
+      -8.587
+     ],
+     [
+      -7.294,
+      -8.567
+     ],
+     [
+      -7.844,
+      -9.36
+     ],
+     [
+      -3.352,
+      -12.473
+     ],
+     [
+      -2.567,
+      -11.34
+     ],
+     [
+      -3.293,
+      -10.837
+     ],
+     [
+      -2.155,
+      -9.194
+     ],
+     [
+      -1.429,
+      -9.698
+     ],
+     [
+      -0.589,
+      -8.485
+     ],
+     [
+      -1.955,
+      -7.539
+     ],
+     [
+      -1.463,
+      -6.829
+     ],
+     [
+      -3.104,
+      -5.691
+     ],
+     [
+      -3.596,
+      -6.402
+     ],
+     [
+      -4.325,
+      -5.897
+     ],
+     [
+      -4.666,
+      -6.39
+     ],
+     [
+      -5.804,
+      -8.032
+     ],
+     [
+      -6.091,
+      -8.446
+     ],
+     [
+      -6.818,
+      -7.942
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 23.59,
+   "z_base": -0.02,
+   "height": 0.0,
+   "material": "dlazba_tmava",
+   "note": "Veľkoformátová tmavá dlažba ako terasy (materialy.md M14), úroveň −0,020 = terasy; medzi T3 a T4 dopĺňa plochu pred HS 14. Hrana k trávniku −0,200: schod 180 mm alebo nábeh (OVERIŤ)."
+  },
+  {
+   "id": "Z-BZ-01",
+   "type": "pool",
+   "layer": "ground",
+   "name": "Bazén 3,0 × 7,0 m (vodná plocha)",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -9.523,
+      -17.93
+     ],
+     [
+      -5.536,
+      -12.176
+     ],
+     [
+      -8.002,
+      -10.467
+     ],
+     [
+      -11.989,
+      -16.221
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 21.0,
+   "z_base": -0.2,
+   "height": 0.0,
+   "material": "voda",
+   "water_depth": 1.35,
+   "water_level": -0.12,
+   "note": "Skimmerový bazén, vnútorný rozmer 3,0 × 7,0 m, hĺbka vody 1,35 m (ODHAD, bežná rodinná hĺbka 1,2–1,5 m), hladina ≈ −0,12 (10 cm pod hornou hranou lemu −0,020, ODHAD). Odstup vody od domu 2,0 m (OW6) / 2,06 m (roh južného krídla), od hranice 4,7 m – limity ≥ 2 m / ≥ 1,5 m sú ODHAD rozumných hodnôt, OVERIŤ statikom (základy domu) a v ÚPN/stavebnom konaní. Os pozdĺž dvora: z obývačky HS 14 je bazén v priamom pohľade, slnko od J po Z celé popoludnie."
+  },
+  {
+   "id": "Z-BZ-02",
+   "type": "pool_coping",
+   "layer": "ground",
+   "name": "Lem bazéna (kamenný obklad)",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -12.545,
+      -16.322
+     ],
+     [
+      -9.422,
+      -18.486
+     ],
+     [
+      -4.98,
+      -12.075
+     ],
+     [
+      -8.103,
+      -9.911
+     ]
+    ],
+    "holes": [
+     [
+      [
+       -11.989,
+       -16.221
+      ],
+      [
+       -8.002,
+       -10.467
+      ],
+      [
+       -5.536,
+       -12.176
+      ],
+      [
+       -9.523,
+       -17.93
+      ]
+     ]
+    ]
+   },
+   "area_m2": 8.64,
+   "z_base": -0.2,
+   "height": 0.18,
+   "material": "kamen_tmavy",
+   "note": "Lem š. 0,40 m, tmavá žula / čadič, horná hrana −0,020 = úroveň dvorovej terasy (height 0,18 nad z_base −0,200). Protišmyková úprava povrchu."
+  },
+  {
+   "id": "Z-BZ-03",
+   "type": "paving",
+   "layer": "ground",
+   "name": "Terasa pri bazéne",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -8.863,
+      -18.873
+     ],
+     [
+      -4.079,
+      -11.969
+     ],
+     [
+      -7.844,
+      -9.36
+     ],
+     [
+      -12.628,
+      -16.265
+     ],
+     [
+      -12.545,
+      -16.322
+     ],
+     [
+      -8.103,
+      -9.911
+     ],
+     [
+      -4.98,
+      -12.075
+     ],
+     [
+      -9.422,
+      -18.486
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 8.83,
+   "z_base": -0.02,
+   "height": 0.0,
+   "material": "dlazba_tmava",
+   "note": "Tmavá kamenná / žulová dlažba ako terasy a dvor (M14), úroveň −0,020; prepája dvorovú terasu, lem bazéna a terasu spálne T7. Nie drevo."
+  },
+  {
+   "id": "Z-CH-01",
+   "type": "path",
+   "layer": "ground",
+   "name": "Chodník do zadnej záhrady (pozdĺž kuchyne)",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -5.159,
+      5.787
+     ],
+     [
+      -5.816,
+      6.243
+     ],
+     [
+      -17.993,
+      -11.331
+     ],
+     [
+      -17.335,
+      -11.787
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 17.1,
+   "z_base": -0.18,
+   "height": 0.0,
+   "material": "dlazba_svetla",
+   "width": 0.8,
+   "centerline": {
+    "kind": "polyline",
+    "coords": [
+     [
+      -5.488,
+      6.015
+     ],
+     [
+      -13.222,
+      -5.147
+     ],
+     [
+      -17.664,
+      -11.559
+     ]
+    ],
+    "width": 0.8
+   },
+   "note": "Šľapáky / veľkoformátová dlažba do štrku, š. 0,80 m; od parkoviska popri T1 (HS 17) k ohnisku. Vstup z parkoviska cez bránku v plote (OVERIŤ polohu plotu)."
+  },
+  {
+   "id": "Z-CH-02",
+   "type": "path",
+   "layer": "ground",
+   "name": "Obchôdzka okolo domu (k technickej miestnosti a pozdĺž oporného múru)",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      11.34,
+      -3.674
+     ],
+     [
+      -1.702,
+      -22.497
+     ],
+     [
+      -1.044,
+      -22.953
+     ],
+     [
+      12.453,
+      -3.472
+     ],
+     [
+      4.867,
+      1.785
+     ],
+     [
+      4.411,
+      1.127
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 25.7,
+   "z_base": -0.18,
+   "height": 0.0,
+   "material": "strk",
+   "width": 0.8,
+   "centerline": {
+    "kind": "polyline",
+    "coords": [
+     [
+      4.639,
+      1.456
+     ],
+     [
+      11.897,
+      -3.573
+     ],
+     [
+      -1.373,
+      -22.725
+     ]
+    ],
+    "width": 0.8
+   },
+   "note": "Štrkový chodník s oceľovým obrubníkom, š. 0,80 m; prístup k vonkajšej jednotke TČ pri tech. miestnosti 1.01 a pozdĺž múru do kuchynskej záhrady."
+  },
+  {
+   "id": "Z-TC-01",
+   "type": "service_pad",
+   "layer": "ground",
+   "name": "Servisná plocha TČ (betónový podklad + štrk)",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      10.452,
+      -4.956
+     ],
+     [
+      11.34,
+      -3.674
+     ],
+     [
+      9.63,
+      -2.489
+     ],
+     [
+      8.742,
+      -3.771
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 3.24,
+   "z_base": -0.15,
+   "height": 0.0,
+   "material": "betón",
+   "note": "Štrková plocha 1,55 × 2,1 m s betónovým podkladom pod jednotkou pri tech. miestnosti 1.01 (TČ podľa pudorys.json). Poloha TČ v PD neuvedená – ODHAD, OVERIŤ s profesiou VZT/ÚK."
+  },
+  {
+   "id": "Z-SN-01",
+   "type": "bin_enclosure",
+   "layer": "ground",
+   "name": "Zástena smetných nádob",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      9.826,
+      5.344
+     ],
+     [
+      10.624,
+      6.495
+     ],
+     [
+      9.062,
+      7.577
+     ],
+     [
+      8.265,
+      6.426
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 2.66,
+   "z_base": -0.18,
+   "height": 0.0,
+   "material": "dlazba_svetla",
+   "structure_height": 1.3,
+   "note": "Pre 2–3 nádoby 120/240 l; drevené lamely, výška 1,30 m; priamo z parkoviska. PD má položku 4 'plocha pre smetné nádoby' – presnú polohu na liste A-1 neviem odčítať, OVERIŤ."
+  },
+  {
+   "id": "Z-OH-01",
+   "type": "seating_area",
+   "layer": "ground",
+   "name": "Miesto na sedenie s ohniskom",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -18.925,
+      -14.88
+     ],
+     [
+      -18.769,
+      -15.09
+     ],
+     [
+      -18.588,
+      -15.278
+     ],
+     [
+      -18.383,
+      -15.441
+     ],
+     [
+      -18.158,
+      -15.575
+     ],
+     [
+      -17.918,
+      -15.679
+     ],
+     [
+      -17.667,
+      -15.751
+     ],
+     [
+      -17.408,
+      -15.79
+     ],
+     [
+      -17.147,
+      -15.794
+     ],
+     [
+      -16.887,
+      -15.765
+     ],
+     [
+      -16.633,
+      -15.701
+     ],
+     [
+      -16.389,
+      -15.605
+     ],
+     [
+      -16.161,
+      -15.478
+     ],
+     [
+      -15.951,
+      -15.322
+     ],
+     [
+      -15.762,
+      -15.141
+     ],
+     [
+      -15.6,
+      -14.936
+     ],
+     [
+      -15.465,
+      -14.711
+     ],
+     [
+      -15.361,
+      -14.471
+     ],
+     [
+      -15.289,
+      -14.22
+     ],
+     [
+      -15.25,
+      -13.961
+     ],
+     [
+      -15.246,
+      -13.7
+     ],
+     [
+      -15.276,
+      -13.44
+     ],
+     [
+      -15.339,
+      -13.186
+     ],
+     [
+      -15.435,
+      -12.942
+     ],
+     [
+      -15.562,
+      -12.714
+     ],
+     [
+      -15.718,
+      -12.504
+     ],
+     [
+      -15.9,
+      -12.315
+     ],
+     [
+      -16.105,
+      -12.153
+     ],
+     [
+      -16.329,
+      -12.018
+     ],
+     [
+      -16.569,
+      -11.914
+     ],
+     [
+      -16.82,
+      -11.842
+     ],
+     [
+      -17.079,
+      -11.803
+     ],
+     [
+      -17.341,
+      -11.799
+     ],
+     [
+      -17.601,
+      -11.829
+     ],
+     [
+      -17.854,
+      -11.892
+     ],
+     [
+      -18.098,
+      -11.988
+     ],
+     [
+      -18.327,
+      -12.115
+     ],
+     [
+      -18.537,
+      -12.271
+     ],
+     [
+      -18.725,
+      -12.453
+     ],
+     [
+      -18.888,
+      -12.658
+     ],
+     [
+      -19.022,
+      -12.882
+     ],
+     [
+      -19.126,
+      -13.122
+     ],
+     [
+      -19.198,
+      -13.373
+     ],
+     [
+      -19.237,
+      -13.632
+     ],
+     [
+      -19.241,
+      -13.894
+     ],
+     [
+      -19.212,
+      -14.154
+     ],
+     [
+      -19.148,
+      -14.408
+     ],
+     [
+      -19.052,
+      -14.651
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 12.53,
+   "z_base": -0.18,
+   "height": 0.0,
+   "material": "strk",
+   "note": "Kruh Ø 4,0 m, mlat / štrk s oceľovým obrubníkom. Večerné slnko a výhľad na vinice (JZ–SZ)."
+  },
+  {
+   "id": "Z-KZ-01",
+   "type": "gravel",
+   "layer": "ground",
+   "name": "Úžitková záhradka – mlatová plocha",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -5.443,
+      -26.095
+     ],
+     [
+      -3.552,
+      -27.309
+     ],
+     [
+      -0.841,
+      -23.397
+     ],
+     [
+      -7.129,
+      -19.04
+     ],
+     [
+      -9.367,
+      -22.27
+     ],
+     [
+      -5.072,
+      -25.026
+     ],
+     [
+      -5.699,
+      -25.931
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 31.83,
+   "z_base": -0.18,
+   "height": 0.0,
+   "material": "strk",
+   "note": "Mlat medzi vyvýšenými záhonmi, priamo z obchôdzky."
+  },
+  {
+   "id": "Z-ZP-01",
+   "type": "hedge",
+   "layer": "ground",
+   "name": "Živý plot pozdĺž SZ hranice (súkromie jedálne a kuchyne)",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -6.42,
+      6.32
+     ],
+     [
+      -19.34,
+      -9.424
+     ],
+     [
+      -18.886,
+      -9.739
+     ],
+     [
+      -6.061,
+      5.89
+     ],
+     [
+      -5.976,
+      6.013
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 11.2,
+   "z_base": -0.2,
+   "height": 1.8,
+   "species": [
+    {
+     "sk": "tis prostredný 'Hicksii'",
+     "lat": "Taxus × media 'Hicksii'"
+    },
+    {
+     "sk": "alternatíva: tis obyčajný",
+     "lat": "Taxus baccata"
+    }
+   ],
+   "note": "Strihaný vždyzelený tis, výška 1,80 m, š. 0,55 m; súkromie celý rok. Pozdĺž hranice je verejná poľná cesta (OK-CES-Z01) – súkromie pre HS 17."
+  },
+  {
+   "id": "Z-ZP-02",
+   "type": "hedge",
+   "layer": "ground",
+   "name": "Živý plot pri vstupe (SV hranica predzáhradky)",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      16.674,
+      1.794
+     ],
+     [
+      10.932,
+      6.5
+     ],
+     [
+      10.589,
+      6.005
+     ],
+     [
+      16.331,
+      1.299
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 4.45,
+   "z_base": -0.2,
+   "height": 1.6,
+   "species": [
+    {
+     "sk": "tis prostredný 'Hicksii'",
+     "lat": "Taxus × media 'Hicksii'"
+    },
+    {
+     "sk": "alternatíva: tis obyčajný",
+     "lat": "Taxus baccata"
+    }
+   ],
+   "note": "Strihaný vždyzelený tis, výška 1,60 m, š. 0,60 m; clona predzáhradky od prístupového pásu."
+  },
+  {
+   "id": "Z-KR-01",
+   "type": "shrub_group",
+   "layer": "ground",
+   "name": "Kríková skupina za ohniskom",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -20.407,
+      -16.255
+     ],
+     [
+      -19.524,
+      -14.98
+     ],
+     [
+      -21.034,
+      -14.011
+     ],
+     [
+      -18.02,
+      -10.339
+     ],
+     [
+      -18.886,
+      -9.739
+     ],
+     [
+      -19.299,
+      -9.453
+     ],
+     [
+      -22.348,
+      -13.168
+     ],
+     [
+      -22.517,
+      -13.06
+     ],
+     [
+      -23.102,
+      -13.772
+     ],
+     [
+      -23.522,
+      -14.256
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 13.02,
+   "z_base": -0.2,
+   "height": 2.5,
+   "species": [
+    {
+     "sk": "drieň obyčajný",
+     "lat": "Cornus mas"
+    },
+    {
+     "sk": "kalina siripútková",
+     "lat": "Viburnum lantana"
+    },
+    {
+     "sk": "zob vtáčí",
+     "lat": "Ligustrum vulgare"
+    }
+   ],
+   "note": "Voľne rastúce domáce kry suchých svahov Malých Karpát, výška 2,0–3,0 m (ODHAD v dospelosti); pozadie a vetrolam pre ohnisko."
+  },
+  {
+   "id": "Z-KR-02",
+   "type": "shrub_group",
+   "layer": "ground",
+   "name": "Drobné ovocie pozdĺž JZ hranice",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -12.238,
+      -21.497
+     ],
+     [
+      -5.585,
+      -25.766
+     ],
+     [
+      -5.072,
+      -25.026
+     ],
+     [
+      -11.725,
+      -20.757
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 7.11,
+   "z_base": -0.2,
+   "height": 1.4,
+   "species": [
+    {
+     "sk": "ríbezľa červená",
+     "lat": "Ribes rubrum"
+    },
+    {
+     "sk": "egreš",
+     "lat": "Ribes uva-crispa"
+    },
+    {
+     "sk": "malina",
+     "lat": "Rubus idaeus"
+    }
+   ],
+   "note": "Nízke ovocné kry 1,2–1,5 m – netienia vyvýšené záhony."
+  },
+  {
+   "id": "Z-TR-04",
+   "type": "perennial_bed",
+   "layer": "ground",
+   "name": "Nízky suchomilný pás pri plote (výhľad na vinice ostáva otvorený)",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -18.807,
+      -17.282
+     ],
+     [
+      -12.238,
+      -21.497
+     ],
+     [
+      -11.782,
+      -20.839
+     ],
+     [
+      -18.351,
+      -16.624
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 6.24,
+   "z_base": -0.2,
+   "height": 0.5,
+   "species": [
+    {
+     "sk": "levanduľa úzkolistá",
+     "lat": "Lavandula angustifolia"
+    },
+    {
+     "sk": "sesléria jesenná",
+     "lat": "Sesleria autumnalis"
+    },
+    {
+     "sk": "rozchodník 'Herbstfreude'",
+     "lat": "Hylotelephium 'Herbstfreude'"
+    },
+    {
+     "sk": "perovskia (ruská šalvia)",
+     "lat": "Salvia yangii"
+    }
+   ],
+   "note": "Do 0,6 m – zámerne bez vysokej zelene, aby ostal výhľad z trávnika a terasy na JZ."
+  },
+  {
+   "id": "Z-TR-01",
+   "type": "perennial_bed",
+   "layer": "ground",
+   "name": "Tieňomilný záhon pri vstupe",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      8.742,
+      -3.771
+     ],
+     [
+      9.63,
+      -2.489
+     ],
+     [
+      4.427,
+      1.116
+     ],
+     [
+      3.539,
+      -0.166
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 9.87,
+   "z_base": -0.2,
+   "height": 0.5,
+   "species": [
+    {
+     "sk": "funkia",
+     "lat": "Hosta sp."
+    },
+    {
+     "sk": "hakonechloa",
+     "lat": "Hakonechloa macra"
+    },
+    {
+     "sk": "pakost veľkokoreňový",
+     "lat": "Geranium macrorrhizum"
+    },
+    {
+     "sk": "škornica",
+     "lat": "Epimedium × versicolor"
+    },
+    {
+     "sk": "papraď samčia",
+     "lat": "Dryopteris filix-mas"
+    }
+   ],
+   "note": "Medzi obchôdzkou a fasádou haly a tech. miestnosti (okná 2–4 od podlahy). Fasáda je orientovaná na SSV (azimut ≈ 35°) – po väčšinu dňa v tieni domu."
+  },
+  {
+   "id": "Z-TR-02",
+   "type": "perennial_bed",
+   "layer": "ground",
+   "name": "Trvalkový záhon pred kúpeľňou a spálňou (dvor)",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -4.979,
+      -14.813
+     ],
+     [
+      -3.356,
+      -12.47
+     ],
+     [
+      -4.079,
+      -11.969
+     ],
+     [
+      -5.702,
+      -14.311
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 2.51,
+   "z_base": -0.2,
+   "height": 0.7,
+   "species": [
+    {
+     "sk": "šalvia hájna 'Caradonna'",
+     "lat": "Salvia nemorosa 'Caradonna'"
+    },
+    {
+     "sk": "kocúrnik Faassenov",
+     "lat": "Nepeta × faassenii"
+    },
+    {
+     "sk": "perovskia (ruská šalvia)",
+     "lat": "Salvia yangii (syn. Perovskia atriplicifolia)"
+    },
+    {
+     "sk": "smldník ostrokvetý 'Karl Foerster'",
+     "lat": "Calamagrostis × acutiflora 'Karl Foerster'"
+    },
+    {
+     "sk": "echinacea purpurová",
+     "lat": "Echinacea purpurea"
+    },
+    {
+     "sk": "sesléria jesenná",
+     "lat": "Sesleria autumnalis"
+    }
+   ],
+   "note": "Odstup a clona pred oknom kúpeľne 11 a medzi dvorovou terasou a terasou spálne T7."
+  },
+  {
+   "id": "Z-TR-03",
+   "type": "perennial_bed",
+   "layer": "ground",
+   "name": "Suchomilný záhon pred spálňou (JJZ fasáda)",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -1.881,
+      -22.616
+     ],
+     [
+      -1.05,
+      -21.416
+     ],
+     [
+      -6.763,
+      -17.457
+     ],
+     [
+      -7.594,
+      -18.658
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 10.15,
+   "z_base": -0.2,
+   "height": 0.6,
+   "species": [
+    {
+     "sk": "levanduľa úzkolistá",
+     "lat": "Lavandula angustifolia"
+    },
+    {
+     "sk": "sesléria jesenná",
+     "lat": "Sesleria autumnalis"
+    },
+    {
+     "sk": "rozchodník 'Herbstfreude'",
+     "lat": "Hylotelephium 'Herbstfreude'"
+    },
+    {
+     "sk": "perovskia (ruská šalvia)",
+     "lat": "Salvia yangii"
+    }
+   ],
+   "note": "Pred oknami 8, 9 od podlahy; nízka výsadba – výhľad zo spálne na záhradku ostáva."
+  },
+  {
+   "id": "Z-TR-05",
+   "type": "perennial_bed",
+   "layer": "ground",
+   "name": "Tieňomilný pás pod oporným múrom",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -1.069,
+      -22.935
+     ],
+     [
+      -1.211,
+      -23.141
+     ],
+     [
+      -0.841,
+      -23.397
+     ],
+     [
+      -0.693,
+      -23.5
+     ],
+     [
+      1.112,
+      -20.893
+     ],
+     [
+      1.085,
+      -20.873
+     ],
+     [
+      1.084,
+      -20.872
+     ],
+     [
+      1.082,
+      -20.871
+     ],
+     [
+      1.081,
+      -20.869
+     ],
+     [
+      1.08,
+      -20.868
+     ],
+     [
+      1.079,
+      -20.866
+     ],
+     [
+      1.078,
+      -20.864
+     ],
+     [
+      1.078,
+      -20.862
+     ],
+     [
+      1.077,
+      -20.86
+     ],
+     [
+      1.077,
+      -20.858
+     ],
+     [
+      1.077,
+      -20.856
+     ],
+     [
+      1.077,
+      -20.854
+     ],
+     [
+      1.078,
+      -20.853
+     ],
+     [
+      1.078,
+      -20.851
+     ],
+     [
+      1.079,
+      -20.849
+     ],
+     [
+      1.08,
+      -20.847
+     ],
+     [
+      1.081,
+      -20.845
+     ],
+     [
+      1.76,
+      -19.923
+     ],
+     [
+      16.687,
+      1.624
+     ],
+     [
+      16.599,
+      1.686
+     ],
+     [
+      16.331,
+      1.299
+     ],
+     [
+      15.943,
+      1.617
+     ],
+     [
+      12.429,
+      -3.455
+     ],
+     [
+      12.453,
+      -3.472
+     ],
+     [
+      -1.044,
+      -22.953
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 17.72,
+   "z_base": -0.2,
+   "height": 0.4,
+   "species": [
+    {
+     "sk": "funkia",
+     "lat": "Hosta sp."
+    },
+    {
+     "sk": "hakonechloa",
+     "lat": "Hakonechloa macra"
+    },
+    {
+     "sk": "pakost veľkokoreňový",
+     "lat": "Geranium macrorrhizum"
+    }
+   ],
+   "note": "Pás 0,6 m medzi obchôdzkou a múrom; korene popínavého paviniča Z-PN-01."
+  },
+  {
+   "id": "Z-OK-01",
+   "type": "gravel_strip",
+   "layer": "ground",
+   "name": "Okapový štrkový pás",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -7.484,
+      -17.56
+     ],
+     [
+      -7.045,
+      -17.864
+     ],
+     [
+      -6.763,
+      -17.457
+     ],
+     [
+      -1.05,
+      -21.416
+     ],
+     [
+      -1.332,
+      -21.823
+     ],
+     [
+      -1.266,
+      -21.868
+     ],
+     [
+      10.452,
+      -4.956
+     ],
+     [
+      8.742,
+      -3.771
+     ],
+     [
+      3.539,
+      -0.166
+     ],
+     [
+      3.821,
+      0.241
+     ],
+     [
+      3.756,
+      0.285
+     ],
+     [
+      3.472,
+      -0.126
+     ],
+     [
+      10.042,
+      -4.678
+     ],
+     [
+      -1.388,
+      -21.175
+     ],
+     [
+      -6.789,
+      -17.433
+     ],
+     [
+      -6.2,
+      -16.584
+     ],
+     [
+      -6.611,
+      -16.299
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 10.88,
+   "z_base": -0.19,
+   "height": 0.0,
+   "material": "strk",
+   "note": "Štrk 16/32 š. 0,50 m pri fasáde (ochrana soklu, odvodnenie)."
+  },
+  {
+   "id": "Z-OK-02",
+   "type": "gravel_strip",
+   "layer": "ground",
+   "name": "Okapový štrkový pás",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -8.709,
+      -8.195
+     ],
+     [
+      -7.579,
+      -8.978
+     ],
+     [
+      -7.294,
+      -8.567
+     ],
+     [
+      -8.424,
+      -7.784
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 0.69,
+   "z_base": -0.19,
+   "height": 0.0,
+   "material": "strk",
+   "note": "Štrk 16/32 š. 0,50 m pri fasáde (ochrana soklu, odvodnenie)."
+  },
+  {
+   "id": "Z-OK-03",
+   "type": "gravel_strip",
+   "layer": "ground",
+   "name": "Okapový štrkový pás",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -10.968,
+      -6.63
+     ],
+     [
+      -10.683,
+      -6.219
+     ],
+     [
+      -11.844,
+      -5.415
+     ],
+     [
+      -11.397,
+      -4.77
+     ],
+     [
+      -11.808,
+      -4.485
+     ],
+     [
+      -12.539,
+      -5.541
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 1.35,
+   "z_base": -0.19,
+   "height": 0.0,
+   "material": "strk",
+   "note": "Štrk 16/32 š. 0,50 m pri fasáde (ochrana soklu, odvodnenie)."
+  },
+  {
+   "id": "Z-OK-04",
+   "type": "gravel_strip",
+   "layer": "ground",
+   "name": "Okapový štrkový pás",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -4.42,
+      5.3
+     ],
+     [
+      -4.831,
+      5.585
+     ],
+     [
+      -10.099,
+      -2.019
+     ],
+     [
+      -9.688,
+      -2.304
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 4.63,
+   "z_base": -0.19,
+   "height": 0.0,
+   "material": "strk",
+   "note": "Štrk 16/32 š. 0,50 m pri fasáde (ochrana soklu, odvodnenie)."
+  },
+  {
+   "id": "Z-ZB-01",
+   "type": "mulch",
+   "layer": "ground",
+   "name": "Mulčovaný pás pri plote / živom plote",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      16.714,
+      1.751
+     ],
+     [
+      16.715,
+      1.753
+     ],
+     [
+      16.716,
+      1.755
+     ],
+     [
+      16.717,
+      1.756
+     ],
+     [
+      16.718,
+      1.758
+     ],
+     [
+      16.845,
+      1.913
+     ],
+     [
+      9.216,
+      8.165
+     ],
+     [
+      8.093,
+      6.545
+     ],
+     [
+      8.265,
+      6.426
+     ],
+     [
+      9.062,
+      7.577
+     ],
+     [
+      10.624,
+      6.495
+     ],
+     [
+      10.395,
+      6.164
+     ],
+     [
+      10.589,
+      6.005
+     ],
+     [
+      10.932,
+      6.5
+     ],
+     [
+      16.674,
+      1.794
+     ],
+     [
+      16.599,
+      1.686
+     ],
+     [
+      16.687,
+      1.624
+     ],
+     [
+      16.746,
+      1.709
+     ],
+     [
+      16.721,
+      1.73
+     ],
+     [
+      16.72,
+      1.731
+     ],
+     [
+      16.718,
+      1.733
+     ],
+     [
+      16.717,
+      1.734
+     ],
+     [
+      16.716,
+      1.736
+     ],
+     [
+      16.715,
+      1.738
+     ],
+     [
+      16.715,
+      1.739
+     ],
+     [
+      16.714,
+      1.741
+     ],
+     [
+      16.714,
+      1.743
+     ],
+     [
+      16.714,
+      1.745
+     ],
+     [
+      16.714,
+      1.747
+     ],
+     [
+      16.714,
+      1.749
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 3.03,
+   "z_base": -0.19,
+   "height": 0.0,
+   "material": "mulc",
+   "note": "Úzke zvyšky (< 0,7 m) sa nekosia: pri dome štrk, pri plote kôrový mulč."
+  },
+  {
+   "id": "Z-ZB-02",
+   "type": "gravel_strip",
+   "layer": "ground",
+   "name": "Štrkový pás",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      3.756,
+      0.285
+     ],
+     [
+      3.821,
+      0.241
+     ],
+     [
+      4.427,
+      1.116
+     ],
+     [
+      4.411,
+      1.127
+     ],
+     [
+      4.867,
+      1.785
+     ],
+     [
+      4.819,
+      1.818
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 0.13,
+   "z_base": -0.19,
+   "height": 0.0,
+   "material": "strk",
+   "note": "Úzke zvyšky (< 0,7 m) sa nekosia: pri dome štrk, pri plote kôrový mulč."
+  },
+  {
+   "id": "Z-ZB-03",
+   "type": "mulch",
+   "layer": "ground",
+   "name": "Mulčovaný pás pri plote / živom plote",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -0.693,
+      -23.5
+     ],
+     [
+      -0.841,
+      -23.397
+     ],
+     [
+      -3.552,
+      -27.309
+     ],
+     [
+      -3.452,
+      -27.373
+     ],
+     [
+      1.246,
+      -20.992
+     ],
+     [
+      1.112,
+      -20.893
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 1.27,
+   "z_base": -0.19,
+   "height": 0.0,
+   "material": "mulc",
+   "note": "Úzke zvyšky (< 0,7 m) sa nekosia: pri dome štrk, pri plote kôrový mulč."
+  },
+  {
+   "id": "Z-ZB-04",
+   "type": "mulch",
+   "layer": "ground",
+   "name": "Mulčovaný pás pri plote / živom plote",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -23.654,
+      -14.409
+     ],
+     [
+      -20.521,
+      -16.42
+     ],
+     [
+      -20.407,
+      -16.255
+     ],
+     [
+      -23.522,
+      -14.256
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 0.74,
+   "z_base": -0.19,
+   "height": 0.0,
+   "material": "mulc",
+   "note": "Úzke zvyšky (< 0,7 m) sa nekosia: pri dome štrk, pri plote kôrový mulč."
+  },
+  {
+   "id": "Z-ZB-05",
+   "type": "mulch",
+   "layer": "ground",
+   "name": "Mulčovaný pás pri plote / živom plote",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -18.53,
+      -10.959
+     ],
+     [
+      -17.993,
+      -11.331
+     ],
+     [
+      -17.537,
+      -10.674
+     ],
+     [
+      -18.02,
+      -10.339
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 0.5,
+   "z_base": -0.19,
+   "height": 0.0,
+   "material": "mulc",
+   "note": "Úzke zvyšky (< 0,7 m) sa nekosia: pri dome štrk, pri plote kôrový mulč."
+  },
+  {
+   "id": "Z-ZB-06",
+   "type": "mulch",
+   "layer": "ground",
+   "name": "Mulčovaný pás pri plote / živom plote",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -6.061,
+      5.89
+     ],
+     [
+      -10.42,
+      0.578
+     ],
+     [
+      -9.974,
+      0.242
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 1.92,
+   "z_base": -0.19,
+   "height": 0.0,
+   "material": "mulc",
+   "note": "Úzke zvyšky (< 0,7 m) sa nekosia: pri dome štrk, pri plote kôrový mulč."
+  },
+  {
+   "id": "Z-ZB-07",
+   "type": "gravel_strip",
+   "layer": "ground",
+   "name": "Štrkový pás",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -6.42,
+      6.32
+     ],
+     [
+      -5.976,
+      6.013
+     ],
+     [
+      -5.816,
+      6.243
+     ],
+     [
+      -5.159,
+      5.787
+     ],
+     [
+      -12.856,
+      -5.322
+     ],
+     [
+      -12.539,
+      -5.541
+     ],
+     [
+      -11.808,
+      -4.485
+     ],
+     [
+      -12.122,
+      -4.267
+     ],
+     [
+      -11.836,
+      -3.853
+     ],
+     [
+      -10.698,
+      -2.211
+     ],
+     [
+      -10.414,
+      -1.801
+     ],
+     [
+      -10.099,
+      -2.019
+     ],
+     [
+      -4.831,
+      5.585
+     ],
+     [
+      -6.352,
+      6.639
+     ],
+     [
+      -15.226,
+      -4.176
+     ],
+     [
+      -22.517,
+      -13.06
+     ],
+     [
+      -22.348,
+      -13.168
+     ],
+     [
+      -19.299,
+      -9.453
+     ],
+     [
+      -19.34,
+      -9.424
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 8.3,
+   "z_base": -0.19,
+   "height": 0.0,
+   "material": "strk",
+   "note": "Úzke zvyšky (< 0,7 m) sa nekosia: pri dome štrk, pri plote kôrový mulč."
+  },
+  {
+   "id": "Z-ZB-08",
+   "type": "gravel_strip",
+   "layer": "ground",
+   "name": "Štrkový pás",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -3.352,
+      -12.473
+     ],
+     [
+      -3.356,
+      -12.47
+     ],
+     [
+      -4.979,
+      -14.813
+     ],
+     [
+      -5.702,
+      -14.311
+     ],
+     [
+      -7.801,
+      -17.34
+     ],
+     [
+      -7.484,
+      -17.56
+     ],
+     [
+      -6.611,
+      -16.299
+     ],
+     [
+      -6.926,
+      -16.08
+     ],
+     [
+      -5.785,
+      -14.433
+     ],
+     [
+      -5.058,
+      -14.936
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 0.74,
+   "z_base": -0.19,
+   "height": 0.0,
+   "material": "strk",
+   "note": "Úzke zvyšky (< 0,7 m) sa nekosia: pri dome štrk, pri plote kôrový mulč."
+  },
+  {
+   "id": "Z-ZB-09",
+   "type": "gravel_strip",
+   "layer": "ground",
+   "name": "Štrkový pás",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -1.702,
+      -22.497
+     ],
+     [
+      -1.266,
+      -21.868
+     ],
+     [
+      -1.332,
+      -21.823
+     ],
+     [
+      -1.881,
+      -22.616
+     ],
+     [
+      -7.101,
+      -18.999
+     ],
+     [
+      -7.129,
+      -19.04
+     ],
+     [
+      -1.211,
+      -23.141
+     ],
+     [
+      -1.069,
+      -22.935
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 0.59,
+   "z_base": -0.19,
+   "height": 0.0,
+   "material": "strk",
+   "note": "Úzke zvyšky (< 0,7 m) sa nekosia: pri dome štrk, pri plote kôrový mulč."
+  },
+  {
+   "id": "Z-ZB-10",
+   "type": "mulch",
+   "layer": "ground",
+   "name": "Mulčovaný pás pri plote / živom plote",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -18.921,
+      -17.447
+     ],
+     [
+      -5.699,
+      -25.931
+     ],
+     [
+      -5.585,
+      -25.766
+     ],
+     [
+      -12.238,
+      -21.497
+     ],
+     [
+      -18.807,
+      -17.282
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 3.14,
+   "z_base": -0.19,
+   "height": 0.0,
+   "material": "mulc",
+   "note": "Úzke zvyšky (< 0,7 m) sa nekosia: pri dome štrk, pri plote kôrový mulč."
+  },
+  {
+   "id": "Z-TV-01",
+   "type": "lawn",
+   "layer": "ground",
+   "name": "Trávnik – hlavná hracia plocha",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -21.034,
+      -14.011
+     ],
+     [
+      -19.524,
+      -14.98
+     ],
+     [
+      -20.407,
+      -16.255
+     ],
+     [
+      -20.521,
+      -16.42
+     ],
+     [
+      -18.921,
+      -17.447
+     ],
+     [
+      -18.807,
+      -17.282
+     ],
+     [
+      -18.351,
+      -16.624
+     ],
+     [
+      -11.782,
+      -20.839
+     ],
+     [
+      -11.725,
+      -20.757
+     ],
+     [
+      -9.367,
+      -22.27
+     ],
+     [
+      -7.129,
+      -19.04
+     ],
+     [
+      -7.101,
+      -18.999
+     ],
+     [
+      -7.594,
+      -18.658
+     ],
+     [
+      -7.045,
+      -17.864
+     ],
+     [
+      -7.484,
+      -17.56
+     ],
+     [
+      -7.801,
+      -17.34
+     ],
+     [
+      -8.863,
+      -18.873
+     ],
+     [
+      -9.422,
+      -18.486
+     ],
+     [
+      -12.545,
+      -16.322
+     ],
+     [
+      -12.628,
+      -16.265
+     ],
+     [
+      -7.844,
+      -9.36
+     ],
+     [
+      -7.579,
+      -8.978
+     ],
+     [
+      -8.709,
+      -8.195
+     ],
+     [
+      -8.931,
+      -8.515
+     ],
+     [
+      -11.189,
+      -6.95
+     ],
+     [
+      -10.968,
+      -6.63
+     ],
+     [
+      -12.539,
+      -5.541
+     ],
+     [
+      -12.856,
+      -5.322
+     ],
+     [
+      -17.335,
+      -11.787
+     ],
+     [
+      -17.993,
+      -11.331
+     ],
+     [
+      -18.53,
+      -10.959
+     ]
+    ],
+    "holes": [
+     [
+      [
+       -18.925,
+       -14.88
+      ],
+      [
+       -19.052,
+       -14.651
+      ],
+      [
+       -19.148,
+       -14.408
+      ],
+      [
+       -19.212,
+       -14.154
+      ],
+      [
+       -19.241,
+       -13.894
+      ],
+      [
+       -19.237,
+       -13.632
+      ],
+      [
+       -19.198,
+       -13.373
+      ],
+      [
+       -19.126,
+       -13.122
+      ],
+      [
+       -19.022,
+       -12.882
+      ],
+      [
+       -18.888,
+       -12.658
+      ],
+      [
+       -18.725,
+       -12.453
+      ],
+      [
+       -18.537,
+       -12.271
+      ],
+      [
+       -18.327,
+       -12.115
+      ],
+      [
+       -18.098,
+       -11.988
+      ],
+      [
+       -17.854,
+       -11.892
+      ],
+      [
+       -17.601,
+       -11.829
+      ],
+      [
+       -17.341,
+       -11.799
+      ],
+      [
+       -17.079,
+       -11.803
+      ],
+      [
+       -16.82,
+       -11.842
+      ],
+      [
+       -16.569,
+       -11.914
+      ],
+      [
+       -16.329,
+       -12.018
+      ],
+      [
+       -16.105,
+       -12.153
+      ],
+      [
+       -15.9,
+       -12.315
+      ],
+      [
+       -15.718,
+       -12.504
+      ],
+      [
+       -15.562,
+       -12.714
+      ],
+      [
+       -15.435,
+       -12.942
+      ],
+      [
+       -15.339,
+       -13.186
+      ],
+      [
+       -15.276,
+       -13.44
+      ],
+      [
+       -15.246,
+       -13.7
+      ],
+      [
+       -15.25,
+       -13.961
+      ],
+      [
+       -15.289,
+       -14.22
+      ],
+      [
+       -15.361,
+       -14.471
+      ],
+      [
+       -15.465,
+       -14.711
+      ],
+      [
+       -15.6,
+       -14.936
+      ],
+      [
+       -15.762,
+       -15.141
+      ],
+      [
+       -15.951,
+       -15.322
+      ],
+      [
+       -16.161,
+       -15.478
+      ],
+      [
+       -16.389,
+       -15.605
+      ],
+      [
+       -16.633,
+       -15.701
+      ],
+      [
+       -16.887,
+       -15.765
+      ],
+      [
+       -17.147,
+       -15.794
+      ],
+      [
+       -17.408,
+       -15.79
+      ],
+      [
+       -17.667,
+       -15.751
+      ],
+      [
+       -17.918,
+       -15.679
+      ],
+      [
+       -18.158,
+       -15.575
+      ],
+      [
+       -18.383,
+       -15.441
+      ],
+      [
+       -18.588,
+       -15.278
+      ],
+      [
+       -18.769,
+       -15.09
+      ]
+     ]
+    ]
+   },
+   "area_m2": 96.05,
+   "z_base": -0.2,
+   "height": 0.0,
+   "species": {
+    "sk": "trávnik – hracia zmes odolná suchu",
+    "lat": "Festuca arundinacea, Lolium perenne, Poa pratensis"
+   },
+   "note": "Úžitkový trávnik; automatická závlaha ODPORÚČANÁ (teplá a suchá lokalita)."
+  },
+  {
+   "id": "Z-TV-02",
+   "type": "lawn",
+   "layer": "ground",
+   "name": "Trávnik",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      8.093,
+      6.545
+     ],
+     [
+      9.216,
+      8.165
+     ],
+     [
+      7.313,
+      5.419
+     ],
+     [
+      5.383,
+      2.633
+     ],
+     [
+      3.472,
+      -0.126
+     ],
+     [
+      3.756,
+      0.285
+     ],
+     [
+      4.819,
+      1.818
+     ],
+     [
+      4.867,
+      1.785
+     ],
+     [
+      12.429,
+      -3.455
+     ],
+     [
+      15.943,
+      1.617
+     ],
+     [
+      10.589,
+      6.005
+     ],
+     [
+      10.395,
+      6.164
+     ],
+     [
+      9.826,
+      5.344
+     ],
+     [
+      8.265,
+      6.426
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 58.31,
+   "z_base": -0.2,
+   "height": 0.0,
+   "species": {
+    "sk": "trávnik – hracia zmes odolná suchu",
+    "lat": "Festuca arundinacea, Lolium perenne, Poa pratensis"
+   },
+   "note": "Úžitkový trávnik; automatická závlaha ODPORÚČANÁ (teplá a suchá lokalita)."
+  },
+  {
+   "id": "Z-TV-03",
+   "type": "lawn",
+   "layer": "ground",
+   "name": "Trávnik",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -17.537,
+      -10.674
+     ],
+     [
+      -9.974,
+      0.242
+     ],
+     [
+      -10.42,
+      0.578
+     ],
+     [
+      -18.886,
+      -9.739
+     ],
+     [
+      -18.02,
+      -10.339
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 14.62,
+   "z_base": -0.2,
+   "height": 0.0,
+   "species": {
+    "sk": "trávnik – hracia zmes odolná suchu",
+    "lat": "Festuca arundinacea, Lolium perenne, Poa pratensis"
+   },
+   "note": "Úžitkový trávnik; automatická závlaha ODPORÚČANÁ (teplá a suchá lokalita)."
+  },
+  {
+   "id": "Z-TC-01a",
+   "type": "equipment",
+   "layer": "object",
+   "name": "Vonkajšia jednotka TČ (orientačne)",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      9.263,
+      -3.634
+     ],
+     [
+      10.003,
+      -4.146
+     ],
+     [
+      10.459,
+      -3.489
+     ],
+     [
+      9.719,
+      -2.976
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 0.72,
+   "z_base": -0.1,
+   "height": 1.0,
+   "note": "Rozmer ODHAD 0,8 × 0,9 × 1,0 m."
+  },
+  {
+   "id": "Z-OH-02",
+   "type": "fire_pit",
+   "layer": "object",
+   "name": "Ohnisko",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -17.5,
+      -14.167
+     ],
+     [
+      -17.449,
+      -14.197
+     ],
+     [
+      -17.395,
+      -14.22
+     ],
+     [
+      -17.339,
+      -14.236
+     ],
+     [
+      -17.281,
+      -14.245
+     ],
+     [
+      -17.222,
+      -14.246
+     ],
+     [
+      -17.163,
+      -14.239
+     ],
+     [
+      -17.106,
+      -14.225
+     ],
+     [
+      -17.051,
+      -14.204
+     ],
+     [
+      -17.0,
+      -14.175
+     ],
+     [
+      -16.953,
+      -14.14
+     ],
+     [
+      -16.91,
+      -14.099
+     ],
+     [
+      -16.874,
+      -14.053
+     ],
+     [
+      -16.843,
+      -14.002
+     ],
+     [
+      -16.82,
+      -13.948
+     ],
+     [
+      -16.804,
+      -13.892
+     ],
+     [
+      -16.795,
+      -13.834
+     ],
+     [
+      -16.794,
+      -13.775
+     ],
+     [
+      -16.801,
+      -13.716
+     ],
+     [
+      -16.815,
+      -13.659
+     ],
+     [
+      -16.837,
+      -13.604
+     ],
+     [
+      -16.865,
+      -13.553
+     ],
+     [
+      -16.9,
+      -13.506
+     ],
+     [
+      -16.941,
+      -13.463
+     ],
+     [
+      -16.987,
+      -13.427
+     ],
+     [
+      -17.038,
+      -13.397
+     ],
+     [
+      -17.092,
+      -13.373
+     ],
+     [
+      -17.148,
+      -13.357
+     ],
+     [
+      -17.207,
+      -13.348
+     ],
+     [
+      -17.265,
+      -13.347
+     ],
+     [
+      -17.324,
+      -13.354
+     ],
+     [
+      -17.381,
+      -13.368
+     ],
+     [
+      -17.436,
+      -13.39
+     ],
+     [
+      -17.487,
+      -13.418
+     ],
+     [
+      -17.535,
+      -13.453
+     ],
+     [
+      -17.577,
+      -13.494
+     ],
+     [
+      -17.614,
+      -13.54
+     ],
+     [
+      -17.644,
+      -13.591
+     ],
+     [
+      -17.667,
+      -13.645
+     ],
+     [
+      -17.683,
+      -13.701
+     ],
+     [
+      -17.692,
+      -13.76
+     ],
+     [
+      -17.693,
+      -13.819
+     ],
+     [
+      -17.686,
+      -13.877
+     ],
+     [
+      -17.672,
+      -13.934
+     ],
+     [
+      -17.651,
+      -13.989
+     ],
+     [
+      -17.622,
+      -14.04
+     ],
+     [
+      -17.587,
+      -14.088
+     ],
+     [
+      -17.546,
+      -14.13
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 0.63,
+   "z_base": -0.18,
+   "height": 0.35,
+   "note": "Kamenné / oceľové ohnisko Ø 0,9 m (tmavý kameň ako sokel)."
+  },
+  {
+   "id": "Z-OH-03",
+   "type": "seating",
+   "layer": "object",
+   "name": "Lavica pri ohnisku (V)",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -18.895,
+      -14.599
+     ],
+     [
+      -17.415,
+      -15.624
+     ],
+     [
+      -17.159,
+      -15.255
+     ],
+     [
+      -18.638,
+      -14.229
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 0.81,
+   "z_base": -0.18,
+   "height": 0.45,
+   "note": "Drevená lavica 1,8 × 0,45 m."
+  },
+  {
+   "id": "Z-OH-04",
+   "type": "seating",
+   "layer": "object",
+   "name": "Lavica pri ohnisku (S)",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -19.071,
+      -13.625
+     ],
+     [
+      -18.701,
+      -13.882
+     ],
+     [
+      -17.676,
+      -12.402
+     ],
+     [
+      -18.046,
+      -12.146
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 0.81,
+   "z_base": -0.18,
+   "height": 0.45,
+   "note": "Drevená lavica 1,8 × 0,45 m."
+  },
+  {
+   "id": "Z-VZ-01",
+   "type": "raised_bed",
+   "layer": "object",
+   "name": "Vyvýšený záhon 1",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -8.313,
+      -21.627
+     ],
+     [
+      -7.327,
+      -22.31
+     ],
+     [
+      -5.96,
+      -20.337
+     ],
+     [
+      -6.946,
+      -19.654
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 2.88,
+   "z_base": -0.2,
+   "height": 0.6,
+   "note": "Corten / drevo, 2,4 × 1,2 m, výška 0,60 m; zelenina a bylinky."
+  },
+  {
+   "id": "Z-VZ-02",
+   "type": "raised_bed",
+   "layer": "object",
+   "name": "Vyvýšený záhon 2",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -6.834,
+      -22.652
+     ],
+     [
+      -5.847,
+      -23.335
+     ],
+     [
+      -4.48,
+      -21.362
+     ],
+     [
+      -5.467,
+      -20.679
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 2.88,
+   "z_base": -0.2,
+   "height": 0.6,
+   "note": "Corten / drevo, 2,4 × 1,2 m, výška 0,60 m; zelenina a bylinky."
+  },
+  {
+   "id": "Z-VZ-03",
+   "type": "raised_bed",
+   "layer": "object",
+   "name": "Vyvýšený záhon 3",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -5.354,
+      -23.677
+     ],
+     [
+      -4.368,
+      -24.36
+     ],
+     [
+      -3.001,
+      -22.388
+     ],
+     [
+      -3.987,
+      -21.704
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 2.88,
+   "z_base": -0.2,
+   "height": 0.6,
+   "note": "Corten / drevo, 2,4 × 1,2 m, výška 0,60 m; zelenina a bylinky."
+  },
+  {
+   "id": "Z-BZ-04",
+   "type": "pool_plant",
+   "layer": "object",
+   "name": "Technologická šachta bazéna (filtrácia, čerpadlo)",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -3.96,
+      -24.825
+     ],
+     [
+      -2.974,
+      -25.509
+     ],
+     [
+      -2.29,
+      -24.522
+     ],
+     [
+      -3.276,
+      -23.839
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 1.44,
+   "z_base": -0.18,
+   "height": 0.1,
+   "note": "Podzemná šachta 1,2 × 1,2 m, hĺbka ≈ 1,5 m (ODHAD), poklop v úrovni mlatu; za vyvýšenými záhonmi pri domčeku – mimo pohľadov z domu a terás. Potrubie k bazénu ≈ 9 m (ODHAD). Elektro a odvod praciej vody OVERIŤ (vsak / kanalizácia)."
+  },
+  {
+   "id": "Z-DS-01",
+   "type": "shed",
+   "layer": "object",
+   "name": "Záhradný domček (náradie, kosačka)",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -5.364,
+      -25.799
+     ],
+     [
+      -3.72,
+      -26.938
+     ],
+     [
+      -2.923,
+      -25.787
+     ],
+     [
+      -4.567,
+      -24.648
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 2.8,
+   "z_base": -0.2,
+   "height": 2.3,
+   "note": "1,4 × 2,0 m, plochá strecha, antracit + drevo. Drobná stavba – OVERIŤ ohlásenie a odstup od hranice."
+  },
+  {
+   "id": "Z-PG-01",
+   "type": "pergola",
+   "layer": "object",
+   "name": "Pergola s viničom nad dvorovou terasou",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -6.854,
+      -9.864
+     ],
+     [
+      -4.142,
+      -11.743
+     ],
+     [
+      -1.721,
+      -8.25
+     ],
+     [
+      -4.434,
+      -6.37
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 14.03,
+   "z_base": -0.02,
+   "height": 2.6,
+   "species": {
+    "sk": "vinič hroznorodý (stolová odroda)",
+    "lat": "Vitis vinifera"
+   },
+   "posts": {
+    "kind": "points",
+    "coords": [
+     [
+      -4.418,
+      -6.454
+     ],
+     [
+      -6.771,
+      -9.848
+     ],
+     [
+      -4.157,
+      -11.659
+     ],
+     [
+      -1.805,
+      -8.265
+     ]
+    ],
+    "size": 0.12
+   },
+   "note": "Oceľ antracit, stĺpiky 120 × 120 v rohoch, rošt lamiel; mimo previsu strechy (0,70 m). Letný tieň pre obývačku HS 14 (orientácia JJZ), v zime bez listov prepúšťa slnko. Grinava = vinohradnícka obec."
+  },
+  {
+   "id": "Z-PG-02",
+   "type": "seating",
+   "layer": "object",
+   "name": "Jedálenský stôl pod pergolou",
+   "geometry": {
+    "kind": "polygon",
+    "coords": [
+     [
+      -5.352,
+      -9.627
+     ],
+     [
+      -4.53,
+      -10.196
+     ],
+     [
+      -3.391,
+      -8.553
+     ],
+     [
+      -4.213,
+      -7.983
+     ]
+    ],
+    "holes": []
+   },
+   "area_m2": 2.0,
+   "z_base": -0.02,
+   "height": 0.75,
+   "note": "Stôl 2,0 × 1,0 m pre 6–8 osôb."
+  },
+  {
+   "id": "Z-ST-01",
+   "type": "tree",
+   "layer": "plant",
+   "name": "Solitér v trávniku",
+   "geometry": {
+    "kind": "point",
+    "coords": [
+     -13.7,
+     -9.561
+    ]
+   },
+   "z_base": -0.2,
+   "height": 10.0,
+   "crown_diameter": 7.0,
+   "height_planting": 4.0,
+   "crown_diameter_planting": 1.8,
+   "species": {
+    "sk": "gledíčia trojtŕňová bez tŕňov 'Skyline'",
+    "lat": "Gleditsia triacanthos f. inermis 'Skyline'"
+   },
+   "check": {
+    "odstup_od_domu_m": 4.5,
+    "odstup_od_hranice_m": 4.65,
+    "stoji_v": [
+     "Z-TV-01"
+    ]
+   },
+   "note": "Riedka, svetlá koruna – trávnik pod ňou rastie; znáša teplo a sucho. Posunutá k SZ chodníku, aby koruna nebola nad bazénom; popoludňajší tieň padá na jedáleň (HS 16) a T1, nie na bazén. Rozmery v dospelosti ODHAD (10–12 m / 6–8 m). Pri gledíčii počítať s opadom drobných lístkov a strukov na jeseň – bazén je ≥ 5 m od kmeňa."
+  },
+  {
+   "id": "Z-ST-02",
+   "type": "tree",
+   "layer": "plant",
+   "name": "Jabloň (polokmeň)",
+   "geometry": {
+    "kind": "point",
+    "coords": [
+     -12.869,
+     -18.896
+    ]
+   },
+   "z_base": -0.2,
+   "height": 4.5,
+   "crown_diameter": 4.0,
+   "height_planting": 2.2,
+   "crown_diameter_planting": 1.2,
+   "species": {
+    "sk": "jabloň domáca, polokmeň",
+    "lat": "Malus domestica"
+   },
+   "check": {
+    "odstup_od_domu_m": 6.3,
+    "odstup_od_hranice_m": 2.1,
+    "stoji_v": [
+     "Z-TV-01"
+    ]
+   },
+   "note": "Ovocný strom pri úžitkovej časti, posunutý za koniec bazéna (koruna mimo lemu); rozmery ODHAD podľa podpníka (M26/MM106)."
+  },
+  {
+   "id": "Z-ST-03",
+   "type": "tree",
+   "layer": "plant",
+   "name": "Muchovník – viackmeň v predzáhradke",
+   "geometry": {
+    "kind": "point",
+    "coords": [
+     10.433,
+     2.795
+    ]
+   },
+   "z_base": -0.2,
+   "height": 5.0,
+   "crown_diameter": 4.0,
+   "height_planting": 2.5,
+   "crown_diameter_planting": 1.5,
+   "species": {
+    "sk": "muchovník Lamarckov, viackmeň",
+    "lat": "Amelanchier lamarckii"
+   },
+   "check": {
+    "odstup_od_domu_m": 6.4,
+    "odstup_od_hranice_m": 3.43,
+    "stoji_v": [
+     "Z-TV-02"
+    ]
+   },
+   "note": "Jarný kvet, letné plody, jesenná farba; mimo vsaku 2 (≥ 3 m, poloha vsaku ODHAD z PD)."
+  },
+  {
+   "id": "Z-PN-01",
+   "type": "climber",
+   "layer": "plant",
+   "name": "Popínavá zeleň na opornom múre",
+   "geometry": {
+    "kind": "polyline",
+    "coords": [
+     [
+      16.709,
+      1.67
+     ],
+     [
+      1.788,
+      -19.866
+     ]
+    ],
+    "width": 0.25
+   },
+   "z_base": -0.2,
+   "height": 1.6,
+   "species": {
+    "sk": "pavinič trojlaločný",
+    "lat": "Parthenocissus tricuspidata 'Veitchii'"
+   },
+   "note": "Samopnúci, na pohľadovú stranu múru (SV fasáda domu je 2,2 m od múru). Výška múru 0–1,7 m nad terénom podľa ok_plan (OK-MUR-01)."
+  }
+ ]
+}
