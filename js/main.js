@@ -10,6 +10,7 @@ import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { material, boxUV, legend, setAniso } from './materials.js';
 import { buildGarden } from './garden.js';
 import { buildFurniture } from './furniture.js';
+import { initPanos } from './pano.js';
 
 const $ = (s) => document.querySelector(s);
 const canvas = $('#gl');
@@ -393,6 +394,8 @@ function buildUI() {
     li.innerHTML = `<i style="${sw}"></i><span>${m.label}</span>`;
     ul.appendChild(li);
   });
+  initPanos($('#panos'), (open) => { paused = open; if (!open) requestAnimationFrame(frame); })
+    .then((ok) => { if (ok) $('#panos-sec').hidden = false; });
   $('#panel-toggle').onclick = () => $('#panel').classList.toggle('closed');
   if (isSmall) $('#panel').classList.add('closed');
 }
@@ -413,7 +416,9 @@ addEventListener('resize', () => {
 
 // ---------------------------------------------------------------- loop
 const clock = new THREE.Clock();
+let paused = false;
 function frame(now) {
+  if (paused) return;
   const dt = Math.min(clock.getDelta(), 0.05);
   if (mode === 'orbit') { if (tween.active) tween.step(now); else orbit.update(); }
   else if (mode === 'plan') planCtl.update();

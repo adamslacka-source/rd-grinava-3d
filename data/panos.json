@@ -1,0 +1,31 @@
+{
+ "panos": [
+  {
+   "id": "pano_living",
+   "name": "Obývačka",
+   "sub": "Pohľad k presklenej stene na terasu",
+   "src": "assets/pano/pano_living.jpg",
+   "src_small": "assets/pano/pano_living_4k.jpg",
+   "yaw": 0,
+   "note": "Variant okien B · Unreal Engine, path tracing · ilustračné, nie projektová dokumentácia"
+  },
+  {
+   "id": "pano_kitchen_dining",
+   "name": "Kuchyňa a jedáleň",
+   "sub": "Kuchynský ostrov, jedálenský stôl",
+   "src": "assets/pano/pano_kitchen_dining.jpg",
+   "src_small": "assets/pano/pano_kitchen_dining_4k.jpg",
+   "yaw": 0,
+   "note": "Variant okien B · Unreal Engine, path tracing · ilustračné, nie projektová dokumentácia"
+  },
+  {
+   "id": "pano_terrace",
+   "name": "Terasa",
+   "sub": "Kryté sedenie pri bazéne",
+   "src": "assets/pano/pano_terrace.jpg",
+   "src_small": "assets/pano/pano_terrace_4k.jpg",
+   "yaw": 0,
+   "note": "Variant okien B · Unreal Engine, path tracing · ilustračné, nie projektová dokumentácia"
+  }
+ ]
+}
